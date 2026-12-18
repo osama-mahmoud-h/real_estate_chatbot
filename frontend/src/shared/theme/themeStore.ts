@@ -10,11 +10,12 @@ function systemTheme(): Theme {
   return 'light'; // per user request: don't make default as dark
 }
 
-/** Toggles the `dark` class on <html>, which drives all Tailwind `dark:` styles. */
+/** Toggles the `dark` class and `data-theme` attribute on <html>. */
 export function applyTheme(theme: Theme): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   root.classList.toggle('dark', theme === 'dark');
+  root.dataset.theme = theme;
   root.style.colorScheme = theme;
 }
 

@@ -2,24 +2,25 @@ import { cn } from '@/shared/lib/cn';
 
 interface AvatarProps {
   name: string;
+  active?: boolean;
   className?: string;
 }
 
-/** Square-cornered initials avatar in the brand green. */
-export function Avatar({ name, className }: AvatarProps) {
+/** Circular initials avatar matching the reference chat client style. */
+export function Avatar({ name, active = true, className }: AvatarProps) {
   const initials = name
-    .split(' ')
-    .map((part) => part.charAt(0))
-    .filter(Boolean)
+    .trim()
+    .split(/\s+/)
     .slice(0, 2)
-    .join('')
-    .toUpperCase();
+    .map((part) => part.charAt(0).toUpperCase())
+    .filter(Boolean)
+    .join('');
 
   return (
     <span
       className={cn(
-        'inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-control',
-        'bg-forest-accent text-[12.5px] font-semibold tracking-wide text-paper',
+        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold',
+        active ? 'bg-brand text-white' : 'bg-line-strong text-ink-soft',
         className,
       )}
       aria-hidden="true"

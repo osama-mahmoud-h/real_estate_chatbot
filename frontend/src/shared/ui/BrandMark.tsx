@@ -1,38 +1,44 @@
 import { cn } from '@/shared/lib/cn';
 
-/** The Dream Homes roof mark, on its own green tile. */
-export function BrandMark({ className, iconClassName }: { className?: string; iconClassName?: string }) {
+/** The Dream Homes roof mark on a brand emerald tile. */
+export function BrandMark({
+  className,
+  iconClassName,
+}: {
+  className?: string;
+  iconClassName?: string;
+}) {
   return (
     <span
       className={cn(
-        'flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-[11px] bg-forest-accent',
+        'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-white shadow-soft',
         className,
       )}
     >
       <svg
         viewBox="0 0 24 24"
         fill="none"
-        className={cn('h-[21px] w-[21px] text-paper', iconClassName)}
+        className={cn('h-5 w-5 text-current', iconClassName)}
         aria-hidden="true"
       >
         <path
           d="M3.5 10.6 12 4l8.5 6.6"
           stroke="currentColor"
-          strokeWidth="1.7"
+          strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M5.6 10.2V19a1 1 0 0 0 1 1h10.8a1 1 0 0 0 1-1v-8.8"
           stroke="currentColor"
-          strokeWidth="1.7"
+          strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           d="M10 20v-5.2h4V20"
           stroke="currentColor"
-          strokeWidth="1.7"
+          strokeWidth="1.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -41,30 +47,31 @@ export function BrandMark({ className, iconClassName }: { className?: string; ic
   );
 }
 
-/** Wordmark used beside the roof tile. `tone` picks the text colours for the surface it sits on. */
+/** Wordmark used beside the roof tile. */
 export function BrandLockup({
-  tone = 'forest',
+  tone = 'surface',
   className,
 }: {
-  tone?: 'forest' | 'paper';
+  tone?: 'surface' | 'banner' | 'forest' | 'paper';
   className?: string;
 }) {
+  const isBanner = tone === 'banner';
   return (
-    <div className={cn('flex items-center gap-[11px]', className)}>
-      <BrandMark />
-      <div className="flex min-w-0 flex-col gap-[3px] leading-none">
+    <div className={cn('flex items-center gap-2.5', className)}>
+      <BrandMark className={isBanner ? 'bg-brand-strong ring-2 ring-white/25' : undefined} />
+      <div className="flex min-w-0 flex-col gap-0.5 leading-none">
         <span
           className={cn(
-            'font-serif text-[17px] font-medium tracking-[0.01em]',
-            tone === 'forest' ? 'text-paper' : 'text-ink dark:text-mist',
+            'text-[16px] font-bold tracking-tight',
+            isBanner ? 'text-white' : 'text-ink',
           )}
         >
           Dream Homes
         </span>
         <span
           className={cn(
-            'font-mono text-[10px] uppercase tracking-[0.14em]',
-            tone === 'forest' ? 'text-moss-muted' : 'text-ink-faint dark:text-mist-faint',
+            'text-[10px] font-semibold uppercase tracking-wider',
+            isBanner ? 'text-white/80' : 'text-brand-ink',
           )}
         >
           Real Estate

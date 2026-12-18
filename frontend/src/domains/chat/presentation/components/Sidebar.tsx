@@ -6,23 +6,23 @@ import { UserProfileButton } from './UserProfileButton';
 /** Left panel: brand + new chat + history (top), user profile pinned bottom. */
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <div className="flex h-full w-72 flex-col border-r border-[#0E2A1F] bg-forest-deep dark:border-night-edge dark:bg-night-bar">
-      <div className="px-[18px] pb-[18px] pt-5">
-        <BrandLockup />
+    <div className="flex h-full w-72 flex-col border-r border-line-strong bg-surface lg:w-80">
+      <div className="flex h-[60px] shrink-0 items-center justify-between border-b border-line bg-surface px-4">
+        <BrandLockup tone="surface" />
       </div>
 
-      <div className="shrink-0 px-3.5">
+      <div className="shrink-0 border-b border-line px-3 py-2.5">
         <NewChatButton onDone={onNavigate} />
       </div>
 
-      <div className="scrollbar-dark flex-1 overflow-y-auto px-2.5 pb-2">
-        <p className="px-[18px] pb-2.5 pt-[26px] font-mono text-[10px] uppercase tracking-[0.14em] text-moss-faint">
-          Recent clients
+      <div className="flex-1 overflow-y-auto bg-surface">
+        <p className="border-b border-line bg-surface-subtle px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-brand-ink">
+          Recent conversations
         </p>
         <ConversationList onSelect={onNavigate} />
       </div>
 
-      <div className="shrink-0 border-t border-paper/10 p-3.5 dark:border-night-edge">
+      <div className="shrink-0 border-t border-line-strong bg-surface-muted p-2.5">
         <UserProfileButton />
       </div>
     </div>

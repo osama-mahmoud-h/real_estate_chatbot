@@ -1,76 +1,77 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
-  darkMode: 'class',
+  darkMode: ['class', '[data-theme="dark"]'],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['IBM Plex Sans', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['Newsreader', 'Georgia', 'Times New Roman', 'serif'],
-        mono: ['IBM Plex Mono', 'ui-monospace', 'Menlo', 'monospace'],
+        sans: [
+          'Plus Jakarta Sans',
+          'IBM Plex Sans Arabic',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
+        mono: ['JetBrains Mono', 'ui-monospace', 'Menlo', 'monospace'],
       },
       colors: {
-        // Light surfaces
-        paper: {
-          DEFAULT: '#FBFAF6',
-          sunk: '#F4F1E8',
-          card: '#FFFFFF',
-        },
-        // Brand greens, light and dark alike
-        forest: {
-          deep: '#14382A',
-          DEFAULT: '#1C4F35',
-          accent: '#2E7D53',
-          bright: '#4E9E73',
-          soft: '#E7F0EA',
-        },
-        // Text on paper
         ink: {
-          DEFAULT: '#16211B',
-          body: '#33403A',
-          muted: '#55625A',
-          faint: '#8A9490',
+          DEFAULT: 'var(--ink)',
+          body: 'var(--ink-body)',
+          soft: 'var(--ink-soft)',
+          muted: 'var(--ink-muted)',
+          faint: 'var(--ink-faint)',
         },
-        // Text on forest (sidebar, brand panel)
-        moss: {
-          bright: '#D6E3DA',
-          DEFAULT: '#A9BFB2',
-          muted: '#7E9C8A',
-          faint: '#5C7A69',
+        canvas: 'var(--canvas)',
+        wallpaper: 'var(--wallpaper)',
+        surface: {
+          DEFAULT: 'var(--surface)',
+          subtle: 'var(--surface-subtle)',
+          muted: 'var(--surface-muted)',
         },
-        // Hairlines on paper
-        edge: {
-          DEFAULT: '#E4E0D4',
-          strong: '#D3CDBC',
+        line: {
+          DEFAULT: 'var(--line)',
+          strong: 'var(--line-strong)',
         },
-        // Dark surfaces
-        night: {
-          DEFAULT: '#10170F',
-          bar: '#0B120C',
-          panel: '#17281D',
-          raised: '#1F3527',
-          edge: '#24382B',
-          strong: '#2C4232',
+        brand: {
+          DEFAULT: 'var(--brand)',
+          strong: 'var(--brand-strong)',
+          ink: 'var(--brand-ink)',
+          tint: 'var(--brand-tint)',
+          soft: 'var(--brand-soft)',
+          line: 'var(--brand-line)',
         },
-        // Text on night
-        mist: {
-          DEFAULT: '#E8EDE7',
-          dim: '#C6D2C7',
-          muted: '#9BAA9E',
-          faint: '#74857A',
+        notice: 'var(--notice)',
+        tick: 'var(--tick)',
+        danger: {
+          DEFAULT: 'var(--danger)',
+          tint: 'var(--danger-tint)',
+          line: 'var(--danger-line)',
         },
-        brick: {
-          DEFAULT: '#A33A2A',
-          bright: '#C9584A',
-          soft: '#F6EBE8',
+        warning: {
+          DEFAULT: 'var(--warning)',
+          tint: 'var(--warning-tint)',
+          line: 'var(--warning-line)',
         },
       },
-      borderRadius: {
-        control: '10px',
-        card: '12px',
-        bubble: '14px',
+      boxShadow: {
+        card: '0 2px 5px 0 rgba(11, 20, 26, 0.12)',
+        float: '0 12px 28px 0 rgba(11, 20, 26, 0.16)',
+        soft: '0 1px 1.5px 0 rgba(11, 20, 26, 0.13)',
+        glow: '0 4px 14px 0 rgba(0, 168, 132, 0.28)',
+        popover: '0 6px 24px -4px rgba(11, 20, 26, 0.28), 0 2px 6px rgba(11, 20, 26, 0.12)',
       },
       keyframes: {
+        'pop-in': {
+          from: { opacity: '0', transform: 'translateY(6px) scale(0.92)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
         'bounce-dot': {
           '0%, 80%, 100%': { transform: 'translateY(0)', opacity: '0.35' },
           '40%': { transform: 'translateY(-3px)', opacity: '1' },
@@ -89,6 +90,8 @@ export default {
         },
       },
       animation: {
+        'pop-in': 'pop-in 180ms cubic-bezier(0.2, 0.9, 0.3, 1.25)',
+        'fade-up': 'fade-up 260ms ease-out both',
         'bounce-dot': 'bounce-dot 1.4s infinite ease-in-out both',
         'fade-in': 'fade-in 0.25s ease-out',
         'enter-left': 'enter-left 0.28s cubic-bezier(0.22, 1, 0.36, 1) both',

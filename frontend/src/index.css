@@ -2,6 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Semantic color tokens transferred from the reference chat client.
+ * Switching theme is a single attribute/class flip on <html> with no per-component dark: variants needed.
+ */
+:root {
+  color-scheme: light;
+
+  /* Text */
+  --ink: #111b21;
+  --ink-body: #3b4a54;
+  --ink-soft: #54656f;
+  --ink-muted: #667781;
+  --ink-faint: #8696a0;
+
+  /* Surfaces */
+  --canvas: #eae6df;
+  --wallpaper: #efeae2;
+  --wallpaper-dot: rgba(11, 20, 26, 0.045);
+  --wallpaper-dot-alt: rgba(0, 128, 105, 0.035);
+  --surface: #ffffff;
+  --surface-subtle: #f7f8fa;
+  --surface-muted: #f0f2f5;
+  --line: #e9edef;
+  --line-strong: #d1d7db;
+
+  /* Brand — fills use brand/brand-strong, green text uses brand-ink */
+  --brand: #00a884;
+  --brand-strong: #008069;
+  --brand-ink: #008069;
+  --brand-tint: #e7fce3;
+  --brand-soft: #d9fdd3;
+  --brand-line: #b7f0d0;
+
+  /* Status */
+  --notice: #ffeecd;
+  --tick: #53bdeb;
+  --danger: #e11d48;
+  --danger-tint: #fff1f2;
+  --danger-line: #fecdd3;
+  --warning: #b45309;
+  --warning-tint: #fffbeb;
+  --warning-line: #fde68a;
+
+  --scrollbar: rgba(11, 20, 26, 0.2);
+  --scrollbar-hover: rgba(11, 20, 26, 0.32);
+}
+
+:root[data-theme='dark'],
+:root.dark {
+  color-scheme: dark;
+
+  --ink: #e9edef;
+  --ink-body: #d1d7db;
+  --ink-soft: #aebac1;
+  --ink-muted: #8696a0;
+  --ink-faint: #667781;
+
+  --canvas: #0b141a;
+  --wallpaper: #0b141a;
+  --wallpaper-dot: rgba(233, 237, 239, 0.035);
+  --wallpaper-dot-alt: rgba(0, 168, 132, 0.04);
+  --surface: #111b21;
+  --surface-subtle: #182229;
+  --surface-muted: #202c33;
+  --line: #222d34;
+  --line-strong: #313d45;
+
+  --brand: #00a884;
+  --brand-strong: #00805f;
+  --brand-ink: #06cf9c;
+  --brand-tint: #0f2a22;
+  --brand-soft: #144d37;
+  --brand-line: #1f5c4a;
+
+  --notice: #3a3220;
+  --tick: #53bdeb;
+  --danger: #f87171;
+  --danger-tint: #3b1d22;
+  --danger-line: #7f2d3a;
+  --warning: #fbbf24;
+  --warning-tint: #33290f;
+  --warning-line: #6b5414;
+
+  --scrollbar: rgba(233, 237, 239, 0.16);
+  --scrollbar-hover: rgba(233, 237, 239, 0.28);
+}
+
 @layer base {
   html,
   body,
@@ -10,32 +97,33 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased transition-colors duration-200;
-    @apply dark:bg-night dark:text-mist;
+    font-family: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont,
+      'Segoe UI', Roboto, sans-serif;
+    color: var(--ink);
+    background-color: var(--canvas);
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 }
 
 @layer components {
-  /* Thread wallpaper: a sparse roof motif under a flat wash of the surface
-     colour, so the pattern reads at roughly 7% and never fights the bubbles. */
-  .thread-canvas {
-    background-color: theme('colors.paper.sunk');
-    background-image: linear-gradient(rgba(244, 241, 232, 0.74), rgba(244, 241, 232, 0.74)),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='rgba(28,79,53,0.2)' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 46l12-9 12 9M22 44v14h16V44'/%3E%3Ccircle cx='96' cy='34' r='3'/%3E%3Cpath d='M120 74l10-8 10 8M124 72v12h12V72'/%3E%3Ccircle cx='44' cy='104' r='2.5'/%3E%3Cpath d='M62 150l12-9 12 9M66 148v14h16v-14'/%3E%3Ccircle cx='160' cy='132' r='3'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: auto, 200px 200px;
-    background-repeat: repeat;
+  /* Warm beige / dark slate subtle dot pattern canvas */
+  .chat-surface {
+    background-color: var(--wallpaper);
+    background-image:
+      radial-gradient(var(--wallpaper-dot) 1px, transparent 0),
+      radial-gradient(var(--wallpaper-dot-alt) 1px, transparent 0);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
   }
 
-  .dark .thread-canvas {
-    background-color: theme('colors.night.DEFAULT');
-    background-image: linear-gradient(rgba(16, 23, 15, 0.74), rgba(16, 23, 15, 0.74)),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='rgba(126,182,160,0.17)' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 46l12-9 12 9M22 44v14h16V44'/%3E%3Ccircle cx='96' cy='34' r='3'/%3E%3Cpath d='M120 74l10-8 10 8M124 72v12h12V72'/%3E%3Ccircle cx='44' cy='104' r='2.5'/%3E%3Cpath d='M62 150l12-9 12 9M66 148v14h16v-14'/%3E%3Ccircle cx='160' cy='132' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Bullet lists in assistant answers: an em-dash marker in the brand green.
-     Written as plain CSS because a Tailwind arbitrary `content-['\2014']`
-     escapes the backslash and prints the literal escape sequence. */
+  /* Bullet lists in assistant answers: an em-dash marker in the brand accent. */
   .dash-list > li {
     display: flex;
     gap: 0.625rem;
@@ -43,43 +131,30 @@
   .dash-list > li::before {
     content: '\2014';
     flex-shrink: 0;
-    @apply text-forest-bright;
+    color: var(--brand-ink);
   }
 }
 
-@layer utilities {
-  /* Thin scrollbar for paper surfaces */
-  .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: theme('colors.edge.strong') transparent;
-  }
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-edge-strong dark:bg-night-strong;
-  }
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .dark .scrollbar-thin {
-    scrollbar-color: theme('colors.night.strong') transparent;
-  }
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
 
-  /* Thin scrollbar for the forest sidebar */
-  .scrollbar-dark {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(251, 250, 246, 0.16) transparent;
-  }
-  .scrollbar-dark::-webkit-scrollbar {
-    width: 6px;
-  }
-  .scrollbar-dark::-webkit-scrollbar-thumb {
-    background: rgba(251, 250, 246, 0.16);
-    border-radius: 9999px;
-  }
-  .scrollbar-dark::-webkit-scrollbar-track {
-    background: transparent;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
   }
 }

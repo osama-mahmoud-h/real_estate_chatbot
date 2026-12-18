@@ -21,8 +21,9 @@ export function MessageList({ messages, isThreadLoading, isSending }: MessageLis
 
   if (isThreadLoading) {
     return (
-      <div className="flex flex-1 items-center justify-center text-ink-faint dark:text-mist-faint">
-        <Spinner className="h-6 w-6" />
+      <div className="flex flex-1 flex-col items-center justify-center gap-2 py-16 text-xs text-ink-soft">
+        <Spinner className="h-5 w-5" />
+        <span>Loading messages…</span>
       </div>
     );
   }
@@ -32,7 +33,7 @@ export function MessageList({ messages, isThreadLoading, isSending }: MessageLis
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-end gap-6 px-6 py-8">
+    <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-end space-y-2.5 px-3 py-4 sm:px-6 lg:px-10">
       {messages.map((message) => (
         <MessageBubble key={message.messageId} message={message} />
       ))}
