@@ -1,8 +1,13 @@
 import { cn } from '@/shared/lib/cn';
 import { useThemeStore } from '@/shared/theme/themeStore';
 
-/** A compact sun/moon switch that flips the app between light and dark themes. */
-export function ThemeToggle({ className }: { className?: string }) {
+interface ThemeToggleProps {
+  variant?: 'icon' | 'pill';
+  className?: string;
+}
+
+/** A compact sun/moon switch styled after the reference preference controls. */
+export function ThemeToggle({ variant = 'icon', className }: ThemeToggleProps) {
   const theme = useThemeStore((s) => s.theme);
   const toggle = useThemeStore((s) => s.toggle);
   const isDark = theme === 'dark';
@@ -16,25 +21,29 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       title={isDark ? 'Light mode' : 'Dark mode'}
       className={cn(
-        'relative inline-flex h-[38px] w-[38px] items-center justify-center rounded-control transition-colors',
-        'border border-edge bg-paper text-ink-muted hover:bg-paper-sunk',
-        'dark:border-night-strong dark:bg-night-raised dark:text-mist-muted dark:hover:bg-night-panel',
-        'focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-forest-soft dark:focus-visible:ring-forest-accent/25',
+        'relative inline-flex cursor-pointer items-center justify-center transition',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40',
+        variant === 'pill'
+          ? 'h-9 gap-1.5 rounded-full border border-line-strong bg-surface px-3 text-xs font-semibold text-ink-soft hover:bg-surface-muted hover:text-ink'
+          : 'h-10 w-10 rounded-full text-ink-soft hover:bg-line hover:text-ink',
         className,
       )}
     >
-      <SunIcon
-        className={cn(
-          'absolute h-[18px] w-[18px] transition-all duration-300',
-          isDark ? 'scale-0 -rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100',
-        )}
-      />
-      <MoonIcon
-        className={cn(
-          'absolute h-[18px] w-[18px] transition-all duration-300',
-          isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-0 rotate-90 opacity-0',
-        )}
-      />
+      <span className="relative flex h-[18px] w-[18px] items-center justify-center">
+        <SunIcon
+          className={cn(
+            'absolute h-[18px] w-[18px] transition-all duration-300',
+            isDark ? 'scale-0 -rotate-90 opacity-0' : 'scale-100 rotate-0 opacity-100',
+          )}
+        />
+        <MoonIcon
+          className={cn(
+            'absolute h-[18px] w-[18px] transition-all duration-300',
+            isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-0 rotate-90 opacity-0',
+          )}
+        />
+      </span>
+      {variant === 'pill' && <span>{isDark ? 'Dark' : 'Light'}</span>}
     </button>
   );
 }

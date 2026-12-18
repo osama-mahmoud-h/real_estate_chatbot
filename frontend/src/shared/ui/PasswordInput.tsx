@@ -26,10 +26,8 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
             aria-label={visible ? 'Hide password' : 'Show password'}
             aria-pressed={visible}
             className={cn(
-              'flex h-9 w-9 items-center justify-center text-ink-faint transition hover:text-ink-muted',
-              'focus:outline-none focus:ring-[3px] focus:ring-forest-soft',
-              'dark:text-mist-faint dark:hover:text-mist dark:focus:ring-forest-accent/25',
-              variant === 'pill' ? 'h-10 w-10 rounded-full' : 'rounded-control',
+              'flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-muted transition hover:bg-black/5 hover:text-ink',
+              'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40',
             )}
           >
             {visible ? <EyeOffIcon /> : <EyeIcon />}

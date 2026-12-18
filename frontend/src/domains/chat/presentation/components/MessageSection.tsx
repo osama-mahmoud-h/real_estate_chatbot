@@ -15,39 +15,52 @@ export function MessageSection({ onOpenSidebar }: MessageSectionProps) {
   const error = useChatStore((s) => s.error);
 
   return (
-    <section className="relative flex h-full min-w-0 flex-1 flex-col bg-paper-sunk dark:bg-night">
-      {/* header · wallpapered thread · composer bar */}
-      <header className="z-10 flex h-16 shrink-0 items-center gap-3 border-b border-edge bg-paper px-2 dark:border-night-edge dark:bg-night-panel sm:px-6">
-        <button
-          type="button"
-          onClick={onOpenSidebar}
-          className="flex h-11 w-11 items-center justify-center rounded-control text-ink-body transition-colors hover:bg-paper-sunk dark:text-mist dark:hover:bg-white/5 md:hidden"
-          aria-label="Open conversations"
-        >
-          <MenuIcon />
-        </button>
+    <section className="relative flex h-full min-w-0 flex-1 flex-col overflow-hidden bg-wallpaper">
+      {/* Classic Chat Header */}
+      <header className="z-10 flex h-[60px] shrink-0 items-center justify-between gap-2 border-b border-line-strong bg-surface-muted px-2 sm:px-4">
+        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            onClick={onOpenSidebar}
+            className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-soft transition hover:bg-line hover:text-ink md:hidden"
+            aria-label="Open conversations"
+          >
+            <MenuIcon />
+          </button>
 
-        <AgentAvatar />
-        <div className="flex flex-col gap-0.5">
-          <h1 className="font-serif text-[16.5px] font-medium leading-none text-ink dark:text-mist">
-            Sarah
-          </h1>
-          <span className="text-xs text-ink-muted dark:text-mist-muted">
-            Real estate agent · online
-          </span>
+          <AgentAvatar />
+          <div className="min-w-0">
+            <h1 className="truncate text-[16px] font-medium leading-tight text-ink">Sarah</h1>
+            <p className="mt-0.5 truncate text-[13px] leading-tight text-ink-muted">
+              {isSending ? (
+                <span className="font-medium text-brand">looking up listings…</span>
+              ) : (
+                'Real estate agent · online'
+              )}
+            </p>
+          </div>
         </div>
 
-        <ThemeToggle className="ml-auto" />
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="hidden items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-[11px] font-semibold text-brand-ink sm:inline-flex">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true" />
+            Live listings
+          </span>
+          <ThemeToggle />
+        </div>
       </header>
 
-      <div className="thread-canvas scrollbar-thin flex flex-1 flex-col overflow-y-auto">
+      <div className="chat-surface flex flex-1 flex-col overflow-y-auto">
         <MessageList messages={thread} isThreadLoading={isThreadLoading} isSending={isSending} />
       </div>
 
-      <div className="shrink-0 border-t border-edge bg-paper dark:border-night-edge dark:bg-night-panel">
+      <div className="shrink-0 bg-surface-muted">
         {error && (
-          <div className="mx-auto w-full max-w-3xl px-6 pt-3">
-            <div className="rounded-control border border-brick/25 bg-brick-soft px-4 py-2.5 text-center text-sm text-brick dark:border-brick-bright/30 dark:bg-brick-bright/10 dark:text-brick-bright">
+          <div className="mx-auto w-full max-w-3xl px-4 pt-2.5">
+            <div
+              role="alert"
+              className="rounded-lg border border-danger-line bg-danger-tint p-2.5 text-center text-xs font-semibold text-danger"
+            >
               {error}
             </div>
           </div>
@@ -58,27 +71,24 @@ export function MessageSection({ onOpenSidebar }: MessageSectionProps) {
   );
 }
 
-/** Sarah's monogram with an online dot. */
+/** Sarah's circular monogram with an emerald online dot. */
 export function AgentAvatar({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'relative flex h-9 w-9 shrink-0 items-center justify-center rounded-control',
-        'border border-[#CFE0D6] bg-forest-soft dark:border-night-strong dark:bg-night-raised',
+        'relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white',
         className,
       )}
     >
-      <span className="font-serif text-[17px] font-medium text-forest dark:text-forest-bright">
-        S
-      </span>
-      <span className="absolute -bottom-[3px] -right-[3px] h-[11px] w-[11px] rounded-full border-2 border-paper bg-forest-bright dark:border-night-panel" />
+      <span>S</span>
+      <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-surface-muted bg-brand" />
     </div>
   );
 }
 
 function MenuIcon() {
   return (
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M4 6.5h16M4 12h16M4 17.5h16"
         stroke="currentColor"

@@ -17,19 +17,31 @@ export function ConversationItem({
   return (
     <div
       className={cn(
-        'group flex h-10 items-center gap-2.5 rounded-control text-[13.5px] transition-colors',
-        active
-          ? 'border-l-[3px] border-forest-bright bg-paper/10 pl-[9px] pr-3 text-paper'
-          : 'px-3 text-moss hover:bg-paper/5 hover:text-moss-bright',
+        'group flex items-center gap-3 border-b border-line px-3.5 py-3 text-sm transition',
+        active ? 'bg-surface-muted' : 'hover:bg-surface-subtle',
       )}
     >
       <button
         type="button"
         onClick={onSelect}
-        className="flex min-w-0 flex-1 items-center gap-2.5 text-left focus-visible:outline-none"
+        className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 text-left focus-visible:outline-none"
       >
-        <ChatIcon className={active ? 'text-forest-bright' : 'text-moss-faint'} />
-        <span className="truncate">{conversation.title || 'Untitled chat'}</span>
+        <span
+          className={cn(
+            'flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition',
+            active ? 'bg-brand text-white' : 'bg-surface-muted text-ink-soft',
+          )}
+        >
+          <ChatIcon />
+        </span>
+        <span
+          className={cn(
+            'truncate text-[14.5px]',
+            active ? 'font-semibold text-ink' : 'font-normal text-ink',
+          )}
+        >
+          {conversation.title || 'Untitled chat'}
+        </span>
       </button>
       <button
         type="button"
@@ -38,7 +50,7 @@ export function ConversationItem({
           onDelete();
         }}
         aria-label="Delete conversation"
-        className="shrink-0 rounded text-moss-muted opacity-0 transition hover:text-brick-bright focus:opacity-100 focus:outline-none group-hover:opacity-100"
+        className="shrink-0 cursor-pointer rounded-full p-1.5 text-ink-faint opacity-0 transition hover:bg-danger-tint hover:text-danger focus:opacity-100 focus:outline-none group-hover:opacity-100"
       >
         <TrashIcon />
       </button>
@@ -49,8 +61,8 @@ export function ConversationItem({
 function ChatIcon({ className }: { className?: string }) {
   return (
     <svg
-      width="15"
-      height="15"
+      width="16"
+      height="16"
       viewBox="0 0 24 24"
       fill="none"
       className={cn('shrink-0', className)}

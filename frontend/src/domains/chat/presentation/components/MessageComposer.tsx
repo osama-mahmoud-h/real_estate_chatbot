@@ -29,42 +29,38 @@ export function MessageComposer() {
   };
 
   return (
-    <div className="shrink-0 px-3 pb-5 pt-4 sm:px-6">
-      <div className="mx-auto flex w-full max-w-3xl flex-col gap-2">
-        <div
-          className={cn(
-            'flex items-end gap-2.5 rounded-bubble border border-edge-strong bg-paper-card p-2.5 pl-4 transition',
-            'focus-within:border-forest-bright focus-within:ring-[3px] focus-within:ring-forest-soft',
-            'dark:border-night-strong dark:bg-night-panel dark:focus-within:ring-forest-accent/25',
-          )}
-        >
-          <textarea
-            ref={textareaRef}
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            onKeyDown={onKeyDown}
-            disabled={isSending}
-            rows={1}
-            placeholder={
-              isSending
-                ? 'Waiting for Sarah…'
-                : isNarrow
-                  ? 'Ask about a listing…'
-                  : 'Ask about a listing, a neighbourhood or a price range…'
-            }
-            className={cn(
-              'scrollbar-thin max-h-40 min-h-[42px] flex-1 resize-none bg-transparent py-2.5 text-[15px] leading-[1.5]',
-              'text-ink placeholder:text-ink-faint focus:outline-none disabled:opacity-70',
-              'dark:text-mist dark:placeholder:text-mist-faint',
-            )}
-          />
+    <div className="shrink-0 px-2.5 py-2.5 sm:px-4">
+      <div className="mx-auto flex w-full max-w-4xl flex-col gap-1.5">
+        <div className="flex items-end gap-2 sm:gap-3">
+          <div className="flex flex-1 items-end rounded-lg bg-surface px-3.5 py-1 shadow-soft focus-within:ring-1 focus-within:ring-brand/40">
+            <textarea
+              ref={textareaRef}
+              value={value}
+              onChange={(e) => setValue(e.target.value)}
+              onKeyDown={onKeyDown}
+              disabled={isSending}
+              rows={1}
+              dir="auto"
+              placeholder={
+                isSending
+                  ? 'Waiting for Sarah…'
+                  : isNarrow
+                    ? 'Ask about a listing…'
+                    : 'Ask about a listing, a neighbourhood or a price range…'
+              }
+              className={cn(
+                'max-h-36 min-h-[36px] flex-1 resize-none bg-transparent py-2 text-sm leading-snug',
+                'text-ink placeholder:text-ink-muted focus:outline-none disabled:opacity-70',
+              )}
+            />
+          </div>
 
           {isSending ? (
             <button
               type="button"
               onClick={stop}
               aria-label="Stop generating"
-              className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-control border border-edge-strong bg-paper-sunk text-ink-body transition-colors hover:bg-edge dark:border-night-strong dark:bg-night-raised dark:text-mist-dim dark:hover:bg-night-strong"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-danger text-white shadow-soft transition hover:opacity-90"
             >
               <StopIcon />
             </button>
@@ -74,14 +70,14 @@ export function MessageComposer() {
               onClick={() => void submit()}
               disabled={!value.trim()}
               aria-label="Send message"
-              className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-control bg-forest text-paper transition-colors hover:bg-forest-deep disabled:cursor-not-allowed disabled:bg-edge disabled:text-ink-faint dark:bg-forest-accent dark:hover:bg-forest-bright dark:disabled:bg-night-strong dark:disabled:text-mist-faint"
+              className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand text-white transition hover:bg-brand-strong disabled:cursor-default disabled:bg-transparent disabled:text-ink-faint"
             >
               <SendIcon />
             </button>
           )}
         </div>
 
-        <p className="pr-1 text-right font-mono text-[10.5px] tracking-[0.04em] text-ink-faint dark:text-mist-faint">
+        <p className="pr-1 text-right font-mono-num text-[10.5px] text-ink-faint">
           {isSending ? 'Sending · click to stop' : 'Enter to send · Shift + Enter for a new line'}
         </p>
       </div>
@@ -91,7 +87,7 @@ export function MessageComposer() {
 
 function SendIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path
         d="M4 12l16-8-6 16-2.5-6.5L4 12z"
         stroke="currentColor"
@@ -105,7 +101,7 @@ function SendIcon() {
 
 function StopIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <rect x="6" y="6" width="12" height="12" rx="2.5" />
     </svg>
   );
