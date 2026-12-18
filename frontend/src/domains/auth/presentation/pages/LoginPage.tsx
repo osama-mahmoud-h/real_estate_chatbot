@@ -12,7 +12,7 @@ export default function LoginPage() {
           Don&apos;t have an account?{' '}
           <Link
             to="/register"
-            className="font-medium text-forest-accent hover:text-forest hover:underline dark:text-forest-bright"
+            className="font-semibold text-brand-ink hover:underline"
           >
             Create one
           </Link>

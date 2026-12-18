@@ -11,25 +11,29 @@ export function MessageBubble({ message }: { message: Message }) {
   return (
     <div
       className={cn(
-        'flex flex-col gap-[7px]',
-        isUser ? 'items-end animate-enter-right' : 'items-start animate-enter-left',
+        'flex',
+        isUser ? 'justify-end animate-enter-right' : 'justify-start animate-enter-left',
       )}
     >
       <div
         className={cn(
-          'max-w-[85%] break-words px-[17px] py-3.5 text-[15px] leading-[1.62] sm:max-w-[600px]',
-          isUser
-            ? 'rounded-bubble rounded-br-[4px] bg-forest text-paper dark:bg-forest-accent'
-            : 'rounded-bubble rounded-bl-[4px] border border-edge bg-paper-card text-ink dark:border-night-edge dark:bg-night-panel dark:text-mist',
+          'relative max-w-[85%] break-words rounded-lg px-3.5 pb-2 pt-2 text-[14.2px] leading-[1.55] text-ink shadow-soft sm:max-w-[72%] lg:max-w-[65%]',
+          isUser ? 'rounded-tr-none bg-brand-soft' : 'rounded-tl-none bg-surface',
         )}
       >
-        {isUser ? message.content : <Markdown>{message.content}</Markdown>}
+        <div dir="auto">
+          {isUser ? (
+            <span className="whitespace-pre-wrap">{message.content}</span>
+          ) : (
+            <Markdown>{message.content}</Markdown>
+          )}
+        </div>
+        {time && (
+          <div className="mt-1 flex justify-end">
+            <span className="font-mono-num select-none text-[11px] text-ink-muted">{time}</span>
+          </div>
+        )}
       </div>
-      {time && (
-        <span className="px-1 font-mono text-[11px] text-ink-faint dark:text-mist-faint">
-          {time}
-        </span>
-      )}
     </div>
   );
 }

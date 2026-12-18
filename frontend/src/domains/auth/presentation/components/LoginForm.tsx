@@ -59,15 +59,19 @@ export function LoginForm() {
       />
 
       {login.isError && (
-        <p className="rounded-2xl border border-brick/25 bg-brick-soft px-4 py-2.5 text-center text-sm text-brick dark:border-brick-bright/30 dark:bg-brick-bright/10 dark:text-brick-bright">
+        <p
+          role="alert"
+          className="rounded-xl border border-danger-line bg-danger-tint p-3 text-center text-xs font-semibold text-danger"
+        >
           {toApiErrorMessage(login.error, 'Login failed. Check your credentials.')}
         </p>
       )}
 
       <Button
         type="submit"
+        size="lg"
         loading={login.isPending}
-        className="mt-1.5 h-14 w-full rounded-full text-[15px] shadow-[0_4px_14px_rgba(28,79,53,0.22)] dark:shadow-none"
+        className="mt-1.5 w-full shadow-glow"
       >
         Log in
       </Button>

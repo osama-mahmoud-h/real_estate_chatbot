@@ -1,3 +1,4 @@
+import { BrandMark } from '@/shared/ui/BrandMark';
 import { useSendMessage } from '../../application/useSendMessage';
 
 const SUGGESTIONS = [
@@ -23,41 +24,37 @@ export function EmptyThread() {
   const { send, isSending } = useSendMessage();
 
   return (
-    /* Centred when it fits; on a phone it starts at the top and scrolls instead. */
-    <div className="flex flex-1 flex-col px-6 py-6 sm:justify-center">
-      <div className="mx-auto flex w-full max-w-3xl animate-fade-in flex-col gap-[30px]">
-        <div className="flex flex-col gap-3">
-          <h2 className="font-serif text-[30px] font-normal leading-[1.2] tracking-[-0.01em] text-ink dark:text-mist sm:text-[34px]">
-            What kind of home
-            <br />
-            are you looking for?
+    <div className="flex flex-1 flex-col px-4 py-6 sm:justify-center sm:px-6">
+      <div className="mx-auto flex w-full max-w-2xl animate-fade-up flex-col items-center gap-6 text-center">
+        <div className="flex flex-col items-center gap-3">
+          <BrandMark className="h-14 w-14 rounded-2xl shadow-float" iconClassName="h-7 w-7" />
+          <h2 className="text-2xl font-light text-ink-body sm:text-[30px]">
+            What kind of home are you looking for?
           </h2>
-          <p className="max-w-[480px] text-[15px] leading-relaxed text-ink-muted dark:text-mist-muted">
+          <p className="max-w-md text-sm leading-relaxed text-ink-muted">
             Describe it the way you would to an agent — neighbourhood, budget, number of rooms.
             Sarah searches the live listings and answers with what actually matches.
           </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-faint dark:text-mist-faint">
+        <div className="w-full space-y-3">
+          <div className="inline-flex items-center rounded-lg bg-notice px-3.5 py-1.5 text-xs text-ink-soft shadow-soft">
             Or start with one of these
-          </p>
+          </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2.5 text-left sm:grid-cols-2">
             {SUGGESTIONS.map(({ label, prompt }) => (
               <button
                 key={prompt}
                 type="button"
                 disabled={isSending}
                 onClick={() => void send(prompt)}
-                className="flex flex-col gap-2.5 rounded-card border border-edge bg-paper-card p-4 text-left transition-colors hover:border-forest-bright focus-visible:outline-none focus-visible:border-forest-bright focus-visible:ring-[3px] focus-visible:ring-forest-soft disabled:opacity-60 dark:border-night-edge dark:bg-night-panel dark:hover:border-forest-bright dark:focus-visible:ring-forest-accent/25"
+                className="flex cursor-pointer flex-col gap-2 rounded-lg border border-line bg-surface p-3.5 text-left shadow-soft transition hover:border-brand hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.13em] text-ink-faint dark:text-mist-faint">
+                <span className="inline-flex w-fit rounded-full bg-brand-tint px-2.5 py-0.5 text-[11px] font-semibold text-brand-ink">
                   {label}
                 </span>
-                <span className="text-[14.5px] leading-[1.5] text-ink-body dark:text-mist-dim">
-                  {prompt}
-                </span>
+                <span className="text-[13.5px] leading-snug text-ink-body">{prompt}</span>
               </button>
             ))}
           </div>

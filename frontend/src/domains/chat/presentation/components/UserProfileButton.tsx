@@ -25,11 +25,11 @@ export function UserProfileButton() {
   return (
     <div ref={ref} className="relative">
       {open && (
-        <div className="absolute bottom-full left-0 mb-2 w-full overflow-hidden rounded-card border border-edge bg-paper-card py-1 dark:border-night-strong dark:bg-night-panel">
+        <div className="animate-pop-in absolute bottom-full left-0 z-20 mb-2 w-full overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-popover">
           <button
             type="button"
             onClick={logout}
-            className="flex w-full items-center gap-2.5 px-3 py-2.5 text-sm font-medium text-brick transition-colors hover:bg-paper-sunk dark:text-brick-bright dark:hover:bg-white/5"
+            className="flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-danger transition hover:bg-danger-tint"
           >
             <LogoutIcon />
             Log out
@@ -39,12 +39,12 @@ export function UserProfileButton() {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-[11px] rounded-control px-1 py-1.5 text-left transition-colors hover:bg-paper/5 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-forest-bright/30"
+        className="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2 py-1.5 text-left transition hover:bg-line focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
       >
         <Avatar name={name} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] font-medium text-paper">{name}</span>
-          <span className="block truncate text-[11px] text-moss-muted">{user.email}</span>
+          <span className="block truncate text-[13.5px] font-semibold text-ink">{name}</span>
+          <span className="block truncate text-[11px] text-ink-muted">{user.email}</span>
         </span>
         <ChevronIcon />
       </button>
@@ -59,7 +59,7 @@ function ChevronIcon() {
       height="16"
       viewBox="0 0 24 24"
       fill="none"
-      className="shrink-0 text-moss-muted"
+      className="shrink-0 text-ink-muted"
       aria-hidden="true"
     >
       <path

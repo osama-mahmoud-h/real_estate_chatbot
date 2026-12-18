@@ -13,26 +13,26 @@ export function ConversationList({ onSelect }: { onSelect?: () => void }) {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center py-8 text-moss-faint">
+      <div className="flex justify-center py-10 text-ink-muted">
         <Spinner className="h-5 w-5" />
       </div>
     );
   }
 
   if (isError) {
-    return <p className="px-3 py-4 text-[13.5px] text-moss-muted">Couldn’t load conversations.</p>;
+    return <p className="px-4 py-6 text-center text-xs text-danger">Couldn&rsquo;t load conversations.</p>;
   }
 
   if (!conversations || conversations.length === 0) {
     return (
-      <p className="px-3 py-4 text-[13.5px] leading-relaxed text-moss-muted">
+      <p className="px-5 py-10 text-center text-xs leading-relaxed text-ink-muted">
         No conversations yet. Start a new one above.
       </p>
     );
   }
 
   return (
-    <nav className="flex flex-col gap-0.5">
+    <nav className="flex flex-col">
       {conversations.map((conversation) => (
         <ConversationItem
           key={conversation.conversationId}
